@@ -3,8 +3,8 @@ const mysql = require('mysql2');
 const pool = mysql.createPool({
     host: 'localhost',
     user: 'root',
-    password: '111',
-    database: 'sistema_facturacion',
+    password: '',
+    database: 'presupuesto',
     connectionLimit: 10,
     waitForConnections: true,
     queueLimit: 0

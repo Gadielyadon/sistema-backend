@@ -1,0 +1,17 @@
+scp -i "C:\Users\canit\Downloads\Reconocimiento.pem" server.js ubuntu@3.142.114.12:~/ecl-fruver/
+scp -i "C:\Users\canit\Downloads\Reconocimiento.pem" db.js ubuntu@3.142.114.12:~/ecl-fruver/
+ssh -i "C:\Users\canit\Downloads\Reconocimiento.pem" ubuntu@3.142.114.12
+cd ~/ecl-fruver
+pm2 restart ecl-fruver
+pm2 logs ecl-fruver
+
+iniciar los dos servicios#
+ssh -i "C:\Users\canit\Downloads\Reconocimiento.pem" ubuntu@3.142.114.12 "cd ~/reconocimiento && pm2 start server.js --name reconocimiento"
+ssh -i "C:\Users\canit\Downloads\Reconocimiento.pem" ubuntu@3.142.114.12 "cd ~/ecl-fruver && pm2 delete all && pm2 start server.js --name ecl-fruver"
+
+
+cd ~/ecl-fruver
+rm -rf * # Eliminar archivos antiguos si existen
+unzip ../ecl-fruver.zip # Descomprimir los nuevos archivos
+npm install # Instalar dependencias
+pm2 restart all # Reiniciar la aplicación
